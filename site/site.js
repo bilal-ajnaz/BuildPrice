@@ -195,18 +195,34 @@ for (const row of $$('[data-rate]')) {
   strip.append(scale);
   tape.append(strip);
 
+  // The field is as wide as its number, so the $ and % stay next to it.
+  const fit = () => input.style.setProperty('--n', Math.max(input.value.length, 1));
+  fit();
+
   // While the page moves the tape itself, its scroll events must not change the price.
   let following = true;
   let settle = 0;
+  let held = false;
   const follow = (smooth) => {
     following = true;
-    tape.scrollTo({ left: Math.min(rates[key] / step, marks) * spacing, behavior: smooth && !calm.matches ? 'smooth' : 'instant' });
+    const left = Math.min(rates[key] / step, marks) * spacing;
+    tape.scrollTo({ left, behavior: smooth && !calm.matches ? 'smooth' : 'instant' });
     clearTimeout(settle);
-    settle = setTimeout(() => { following = false; }, smooth ? 600 : 80);
+    // The tape must never rest on a different number than the price.
+    settle = setTimeout(() => {
+      if (Math.abs(tape.scrollLeft - left) > 1 && smooth) follow(false);
+      else following = false;
+    }, smooth ? 600 : 80);
+  };
+  // Line the tape up with the nearest mark, but only once nobody is holding it: a finger can pause halfway.
+  const rest = () => {
+    clearTimeout(settle);
+    settle = setTimeout(() => { if (!drag && !held) follow(true); }, 140);
   };
   const set = (value, moveTape) => {
     rates[key] = Math.min(Math.max(cents(value), 0), 100000);
     if (document.activeElement !== input) input.value = tidy(rates[key]);
+    fit();
     if (moveTape) follow(true);
     changed();
   };
@@ -215,9 +231,12 @@ for (const row of $$('[data-rate]')) {
     if (following) return;
     const mark = Math.min(Math.max(Math.round(tape.scrollLeft / spacing), 0), marks);
     if (cents(mark * step) !== rates[key]) set(mark * step, false);
-    clearTimeout(settle);
-    settle = setTimeout(() => { if (!drag) follow(true); }, 140);
+    rest();
   }, { passive: true });
+  tape.addEventListener('touchstart', () => { held = true; }, { passive: true });
+  for (const type of ['touchend', 'touchcancel']) {
+    tape.addEventListener(type, (event) => { held = event.touches.length > 0; rest(); }, { passive: true });
+  }
   for (const type of ['pointerdown', 'touchstart', 'wheel']) {
     tape.addEventListener(type, () => { following = false; clearTimeout(settle); if (document.activeElement === input) input.blur(); }, { passive: true });
   }
@@ -236,8 +255,9 @@ for (const row of $$('[data-rate]')) {
   tape.addEventListener('pointercancel', letGo);
 
   input.addEventListener('input', () => set(parse(input.value), true));
-  input.addEventListener('blur', () => { input.value = tidy(rates[key]); });
+  input.addEventListener('blur', () => { input.value = tidy(rates[key]); fit(); });
   input.addEventListener('focus', () => input.select());
+  input.parentElement.addEventListener('click', () => input.focus());
   for (const button of $$('[data-by]', row)) {
     button.addEventListener('click', () => set(Math.round(rates[key] / step + Number(button.dataset.by)) * step, true));
   }
@@ -280,8 +300,11 @@ for (const pull of $$('.pull')) {
 
 const stage = $('[data-stage]');
 stage.dataset.step = '0';
+// On a phone the steps stack up like cards, so the newest one that has arrived is the one showing.
+const arrived = new Set();
 const steps = new IntersectionObserver((entries) => {
-  for (const entry of entries) if (entry.isIntersecting) stage.dataset.step = entry.target.dataset.step;
+  for (const { isIntersecting, target } of entries) isIntersecting ? arrived.add(target.dataset.step) : arrived.delete(target.dataset.step);
+  if (arrived.size) stage.dataset.step = Math.max(...arrived);
 }, { rootMargin: '-55% 0px -45% 0px' });
 $$('.step').forEach((step) => steps.observe(step));
 
@@ -299,14 +322,17 @@ once($('[data-lines]'), '99999px 0px -25% 0px', () => $('[data-lines]').classLis
 once($('[data-tags]'), '99999px 0px -25% 0px', () => $('[data-tags]').classList.add('is-in'));
 
 // The bar stays away from the hero and from the close, which have their own actions.
+// On a phone it also leaves the room alone: there is no total yet, and the words need the space.
+const small = matchMedia('(max-width: 60rem)');
+const room = $('#room');
 const away = new Set();
 const bar = new IntersectionObserver((entries) => {
   for (const entry of entries) entry.isIntersecting ? away.add(entry.target) : away.delete(entry.target);
-  const isUp = away.size === 0;
+  const isUp = ![...away].some((target) => target !== room || small.matches);
   dock.classList.toggle('is-up', isUp);
   dock.inert = !isUp;
-}, { rootMargin: '0px 0px -25% 0px' });
-[$('[data-hero]'), $('[data-close]'), $('.foot')].forEach((target) => bar.observe(target));
+}, { rootMargin: '-1px 0px -25% 0px' });
+[$('[data-hero]'), room, $('[data-close]'), $('.foot')].forEach((target) => bar.observe(target));
 
 // ---- Launch day ----
 
