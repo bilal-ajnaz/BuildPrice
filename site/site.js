@@ -287,15 +287,16 @@ $$('.step').forEach((step) => steps.observe(step));
 
 // ---- What happens as sections arrive ----
 
+// The tall top margin counts a section as reached even when a link jumps straight past it.
 const once = (target, margin, action) => new IntersectionObserver((entries, observer) => {
-  if (!entries.some((entry) => entry.isIntersecting || entry.boundingClientRect.bottom < 0)) return;
+  if (!entries.some((entry) => entry.isIntersecting)) return;
   observer.disconnect();
   action();
 }, { rootMargin: margin }).observe(target);
 
-once($('[data-rates]'), '0px 0px -45% 0px', () => { state.priced = true; render(); });
-once($('[data-lines]'), '0px 0px -25% 0px', () => $('[data-lines]').classList.add('is-in'));
-once($('[data-tags]'), '0px 0px -25% 0px', () => $('[data-tags]').classList.add('is-in'));
+once($('[data-rates]'), '99999px 0px -45% 0px', () => { state.priced = true; render(); });
+once($('[data-lines]'), '99999px 0px -25% 0px', () => $('[data-lines]').classList.add('is-in'));
+once($('[data-tags]'), '99999px 0px -25% 0px', () => $('[data-tags]').classList.add('is-in'));
 
 // The bar stays away from the hero and from the close, which have their own actions.
 const away = new Set();
