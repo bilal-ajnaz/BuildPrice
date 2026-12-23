@@ -395,7 +395,7 @@ b { font-weight: 800; }
 
   /* The tags hang one below the other, left and right in turn. Cords pass behind the tags above. */
   .price__tags { display: grid; justify-content: stretch; justify-items: start; gap: 0; }
-  .hang { --w: min(54vw, 230px); isolation: isolate; z-index: calc(3 - var(--i)); }
+  .hang { --w: clamp(182px, 54vw, 230px); isolation: isolate; z-index: calc(3 - var(--i)); }
   .hang:nth-child(n+2) { margin-top: calc(-1 * var(--space-2xl)); }
   .hang:nth-child(2) { justify-self: end; }
   .hang:nth-child(n+2) .hang__cord { height: 100vh; }
