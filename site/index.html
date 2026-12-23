@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<!-- Set data-app-store-url to the App Store link on launch day. Every "Get the app" button then goes there. -->
+<html lang="en" data-app-store-url="">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BuildPrice: price the job before you leave it</title>
+  <meta name="description" content="An iPhone app for tradespeople that turns job photos into a priced estimate, a PDF and an invoice, using your own rates.">
+  <link rel="canonical" href="https://buildprice-fawn.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Price the job before you leave it">
+  <meta property="og:description" content="BuildPrice turns job photos into a priced estimate, using your own rates.">
+  <meta property="og:url" content="https://buildprice-fawn.vercel.app/">
+  <meta property="og:image" content="https://buildprice-fawn.vercel.app/images/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#e9ebed">
+  <link rel="icon" href="images/icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="images/icon.png">
+  <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" class="defs" aria-hidden="true" focusable="false">
+  <symbol id="house" viewBox="0 0 576 644" preserveAspectRatio="none">
+    <path fill="currentColor" fill-rule="evenodd" d="M268 8Q288 -8 308 8L566 256Q576 266 576 280V616Q576 644 548 644H28Q0 644 0 616V280Q0 266 10 256ZM288 168A60 60 0 1 0 288 288A60 60 0 1 0 288 168Z"/>
+  </symbol>
+</svg>
+
+<header class="nav container">
+  <a class="wordmark" href="#main" aria-label="BuildPrice, top of page">
+    <svg class="wordmark__tag" aria-hidden="true"><use href="#house"/></svg>BuildPrice
+  </a>
+  <nav aria-label="Main">
+    <a href="#rates">Your rates</a>
+    <a href="#privacy">Your data</a>
+    <a href="#price">Price</a>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="hero" data-hero>
+    <div class="hero__tape">
+      <div class="blade">
+        <div class="ticks" aria-hidden="true"></div>
+        <h1>Price the job before you leave&nbsp;it.</h1>
+        <span class="hook" aria-hidden="true"></span>
+      </div>
+    </div>
+    <div class="hero__say">
+      <p class="lede">BuildPrice turns job photos into an estimate at your own prices.</p>
+      <a class="btn" href="#room">Price a sample room</a>
+    </div>
+    <figure class="hero__phone">
+      <img src="images/estimate.jpg" width="1206" height="2622" fetchpriority="high" alt="A BuildPrice estimate on iPhone: each line of work has a yellow tape pulled out to match its cost, with the total in the bar at the bottom.">
+    </figure>
+  </section>
+
+  <section class="room-story" id="room" aria-label="Measuring a room">
+    <div class="stage" data-stage data-step="1">
+      <div class="room" aria-hidden="true">
+        <div class="plane plane--floor"></div>
+        <div class="plane plane--ceiling">
+          <div class="pull pull--ceiling-w" data-feet="16"><div class="blade"><div class="ticks"></div><span class="hook"></span></div></div>
+          <div class="pull pull--ceiling-d" data-feet="11"><div class="blade"><div class="ticks"></div><span class="hook"></span></div></div>
+        </div>
+        <div class="plane plane--back">
+          <div class="door"><span class="door__knob"></span><span class="door__size">80 in</span></div>
+          <div class="pull pull--back" data-feet="16"><div class="blade"><div class="ticks"></div><span class="hook"></span></div></div>
+          <div class="pull pull--door" data-inches="80"><div class="blade"><div class="ticks"></div><span class="hook"></span></div></div>
+        </div>
+        <div class="plane plane--left">
+          <svg class="crack" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M8 0L14 16L10 27L22 41L19 52L33 64L31 73L44 84M22 41L37 46L44 42L56 50M33 64L47 67" fill="none" stroke="currentColor" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
+          <div class="pull pull--left" data-feet="11"><div class="blade"><div class="ticks"></div><span class="hook"></span></div></div>
+        </div>
+        <div class="plane plane--right">
+          <div class="pull pull--right" data-feet="11"><div class="blade"><div class="ticks"></div><span class="hook"></span></div></div>
+        </div>
+        <div class="plane plane--missing"><span>Not in the photo</span></div>
+      </div>
+    </div>
+
+    <div class="steps">
+      <div class="step" data-step="0">
+        <h2>Every door is a&nbsp;ruler.</h2>
+        <p>Stand back and get one in the shot. BuildPrice knows how tall a door is, so it can judge the rest of the room.</p>
+      </div>
+      <div class="step" data-step="1">
+        <h3>The walls, minus the doorway.</h3>
+        <p>Take up to five photos. A wall that shows up twice is only counted once.</p>
+        <p class="tag">420 sq ft, 2 coats</p>
+      </div>
+      <div class="step" data-step="2">
+        <h3>The ceiling, without the ladder.</h3>
+        <p>Paint is worked out from the area and the coats, then rounded up to whole gallons.</p>
+        <p class="tag">180 sq ft, 1 coat</p>
+      </div>
+      <div class="step" data-step="3">
+        <h3>The filling and sanding too.</h3>
+        <p>Cracks, masking and moving the sofa go down as hours.</p>
+        <p class="tag">3.5 hours of prep</p>
+      </div>
+      <div class="step" data-step="4">
+        <h3>The wall behind&nbsp;you.</h3>
+        <p>It isn’t in the photo, so BuildPrice tells you to go and check it before you send a price.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="rates" id="rates" data-rates>
+    <div class="container rates__head">
+      <h2>Now pull out your own&nbsp;prices.</h2>
+      <p>The AI only gives sizes and work. It never sees a price. These four are samples, so drag the tapes to yours.</p>
+    </div>
+    <div class="rate" data-rate="labour" data-unit="1" data-max="200" data-spacing="16">
+      <div class="rate__read">
+        <label for="r-labour">Labour, per&nbsp;hour</label>
+        <div class="rate__value">
+          <button type="button" data-by="-1" aria-label="Lower labour price">−</button>
+          <span class="rate__field"><span aria-hidden="true">$</span><input id="r-labour" name="labour" inputmode="decimal" autocomplete="off" value="55"></span>
+          <button type="button" data-by="1" aria-label="Raise labour price">+</button>
+        </div>
+      </div>
+      <div class="rate__tape" aria-hidden="true" tabindex="-1"></div>
+    </div>
+    <div class="rate" data-rate="area" data-unit="0.05" data-max="10" data-spacing="16">
+      <div class="rate__read">
+        <label for="r-area">Painting, per&nbsp;sq&nbsp;ft</label>
+        <div class="rate__value">
+          <button type="button" data-by="-1" aria-label="Lower price per square foot">−</button>
+          <span class="rate__field"><span aria-hidden="true">$</span><input id="r-area" name="area" inputmode="decimal" autocomplete="off" value="1.25"></span>
+          <button type="button" data-by="1" aria-label="Raise price per square foot">+</button>
+        </div>
+      </div>
+      <div class="rate__tape" aria-hidden="true" tabindex="-1"></div>
+    </div>
+    <div class="rate" data-rate="paint" data-unit="1" data-max="200" data-spacing="16">
+      <div class="rate__read">
+        <label for="r-paint">Paint, per&nbsp;gallon</label>
+        <div class="rate__value">
+          <button type="button" data-by="-1" aria-label="Lower paint price">−</button>
+          <span class="rate__field"><span aria-hidden="true">$</span><input id="r-paint" name="paint" inputmode="decimal" autocomplete="off" value="48"></span>
+          <button type="button" data-by="1" aria-label="Raise paint price">+</button>
+        </div>
+      </div>
+      <div class="rate__tape" aria-hidden="true" tabindex="-1"></div>
+    </div>
+    <div class="rate" data-rate="markup" data-unit="1" data-max="100" data-spacing="16">
+      <div class="rate__read">
+        <label for="r-markup">Markup on materials</label>
+        <div class="rate__value">
+          <button type="button" data-by="-1" aria-label="Lower markup">−</button>
+          <span class="rate__field"><input id="r-markup" name="markup" inputmode="decimal" autocomplete="off" value="20"><span aria-hidden="true">%</span></span>
+          <button type="button" data-by="1" aria-label="Raise markup">+</button>
+        </div>
+      </div>
+      <div class="rate__tape" aria-hidden="true" tabindex="-1"></div>
+    </div>
+  </section>
+
+  <section class="lines container" id="lines">
+    <h2>The longest tape is your biggest&nbsp;cost.</h2>
+    <ul class="lines__list" data-lines>
+      <li class="line" data-line="move" style="--share:.079"><span class="line__name">Move furniture, mask and cover floors</span><span class="line__qty">1.5 hr</span><b class="line__amount">$82.50</b><span class="line__tape" aria-hidden="true"><span class="blade"><span class="ticks"></span><span class="hook"></span></span></span></li>
+      <li class="line" data-line="fill" style="--share:.105"><span class="line__name">Fill and sand wall cracks</span><span class="line__qty">2 hr</span><b class="line__amount">$110.00</b><span class="line__tape" aria-hidden="true"><span class="blade"><span class="ticks"></span><span class="hook"></span></span></span></li>
+      <li class="line" data-line="walls" style="--share:1"><span class="line__name">Paint living room walls</span><span class="line__qty">420 sq ft, 2 coats</span><b class="line__amount">$1,050.00</b><span class="line__tape" aria-hidden="true"><span class="blade"><span class="ticks"></span><span class="hook"></span></span></span></li>
+      <li class="line" data-line="ceiling" style="--share:.214"><span class="line__name">Paint ceiling</span><span class="line__qty">180 sq ft</span><b class="line__amount">$225.00</b><span class="line__tape" aria-hidden="true"><span class="blade"><span class="ticks"></span><span class="hook"></span></span></span></li>
+      <li class="line" data-line="paintWalls" style="--share:.165"><span class="line__name">Paint for walls</span><span class="line__qty">3 gal</span><b class="line__amount">$172.80</b><span class="line__tape" aria-hidden="true"><span class="blade"><span class="ticks"></span><span class="hook"></span></span></span></li>
+      <li class="line" data-line="paintCeiling" style="--share:.055"><span class="line__name">Paint for ceiling</span><span class="line__qty">1 gal</span><b class="line__amount">$57.60</b><span class="line__tape" aria-hidden="true"><span class="blade"><span class="ticks"></span><span class="hook"></span></span></span></li>
+      <li class="line line--open" data-line="sheets" style="--share:0">
+        <span class="line__name">Masking tape and drop sheets</span><span class="line__qty">1 set</span>
+        <span class="line__add"><label for="r-sheets">Add price</label><span class="line__field"><span aria-hidden="true">$</span><input id="r-sheets" name="sheets" inputmode="decimal" autocomplete="off" placeholder="30"></span></span>
+        <b class="line__amount" hidden></b>
+        <span class="line__tape" aria-hidden="true"><span class="blade"><span class="ticks"></span><span class="hook"></span></span></span>
+      </li>
+    </ul>
+    <p class="lines__note">No saved price for drop sheets, so that line waits for one. BuildPrice won’t make a number up.</p>
+  </section>
+
+  <section class="paper" id="estimate">
+    <div class="container paper__grid">
+      <div class="paper__say">
+        <h2>It’s a draft until you’ve checked&nbsp;it.</h2>
+        <p>Your customer sees final prices, never your markup. Go on, put your name on this one.</p>
+        <div class="field">
+          <label for="biz">Business name</label>
+          <input id="biz" name="organization" autocomplete="organization" maxlength="40" placeholder="Hartley Painting">
+        </div>
+        <div class="paper__actions" data-actions>
+          <button class="btn" type="button" data-check>I’ve checked it</button>
+          <button class="btn" type="button" data-print hidden>Print or save the PDF</button>
+          <button class="btn btn--quiet" type="button" data-invoice hidden>Turn into invoice</button>
+        </div>
+        <p class="paper__help" data-help aria-live="polite"></p>
+      </div>
+      <article class="sheet" data-sheet aria-label="Sample estimate">
+        <span class="sheet__draft" data-draft aria-hidden="true">DRAFT</span>
+        <header class="sheet__head">
+          <p class="sheet__biz"><b data-biz>Hartley Painting</b><span>Living room repaint</span></p>
+          <p class="sheet__kind"><b data-kind>Estimate</b><span data-number>No. 1001</span><span data-date></span></p>
+        </header>
+        <table>
+          <thead><tr><th scope="col">Description</th><th scope="col">Quantity</th><th scope="col">Price</th><th scope="col">Amount</th></tr></thead>
+          <tbody data-rows>
+            <tr><td>Move furniture, mask and cover floors</td><td>1.5 hr</td><td>$55.00</td><td>$82.50</td></tr>
+            <tr><td>Fill and sand wall cracks</td><td>2 hr</td><td>$55.00</td><td>$110.00</td></tr>
+            <tr><td>Paint living room walls</td><td>420 sq ft, 2 coats</td><td>$1.25</td><td>$1,050.00</td></tr>
+            <tr><td>Paint ceiling</td><td>180 sq ft</td><td>$1.25</td><td>$225.00</td></tr>
+            <tr><td>Paint for walls</td><td>3 gal</td><td>$57.60</td><td>$172.80</td></tr>
+            <tr><td>Paint for ceiling</td><td>1 gal</td><td>$57.60</td><td>$57.60</td></tr>
+          </tbody>
+        </table>
+        <dl class="sheet__sums">
+          <div><dt>Subtotal</dt><dd data-subtotal>$1,697.90</dd></div>
+          <div><dt>Tax (8%)</dt><dd data-tax>$135.83</dd></div>
+          <div class="sheet__total"><dt>Total</dt><dd data-total>$1,833.73</dd></div>
+        </dl>
+        <p class="sheet__terms" data-terms>This is an estimate based on photos and the details given. The final price may change if the job changes.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="screens" id="app">
+    <div class="container screens__head">
+      <h2>Everything sits under your&nbsp;thumb.</h2>
+      <p>Big buttons you can hit with a glove on, and black on yellow you can read in full sun.</p>
+    </div>
+    <div class="screens__row" tabindex="0" role="group" aria-label="Screens from the app">
+      <span class="screens__band" aria-hidden="true"><span class="ticks"></span></span>
+      <figure style="--drop:0.0589"><img src="images/home.jpg" width="1206" height="2622" loading="lazy" alt="The home screen: estimates hang as price tags with the customer, job and total."></figure>
+      <figure style="--drop:0.1294"><img src="images/new.jpg" width="1206" height="2622" loading="lazy" alt="A new estimate: a photo of the room, places for five photos and a note you can speak."></figure>
+      <figure style="--drop:0"><img src="images/line.jpg" width="1206" height="2622" loading="lazy" alt="Editing a line: drag the tape to set the hours."></figure>
+      <figure style="--drop:0.1882"><img src="images/send.jpg" width="1206" height="2622" loading="lazy" alt="The finished PDF, checked and ready to share."></figure>
+    </div>
+  </section>
+
+  <section class="privacy" id="privacy">
+    <div class="container privacy__grid">
+      <h2>Your prices never leave the&nbsp;phone.</h2>
+      <div class="privacy__list">
+        <h3>Stays on your iPhone</h3>
+        <ul><li>Your rates and markup</li><li>Customer names and addresses</li><li>Every estimate and invoice</li></ul>
+      </div>
+      <div class="privacy__list">
+        <h3>Goes out to be measured</h3>
+        <ul><li>Job photos, with the location removed</li><li>Your note and your trade</li><li>The names of your saved items</li></ul>
+      </div>
+      <p class="privacy__note">Photos go to the BuildPrice server and to Claude, an AI service by Anthropic. The app asks before it sends the first one.</p>
+    </div>
+  </section>
+
+  <section class="price" id="price">
+    <div class="container price__tags" data-tags>
+      <div class="hang" style="--cord:88px;--i:0"><svg aria-hidden="true"><use href="#house"/></svg><span class="hang__cord" aria-hidden="true"></span><p><b>Free</b>for your first 3&nbsp;estimates</p></div>
+      <div class="hang" style="--cord:208px;--i:1"><svg aria-hidden="true"><use href="#house"/></svg><span class="hang__cord" aria-hidden="true"></span><p><b>$19.99</b>a month, as many as you&nbsp;need</p></div>
+      <div class="hang" style="--cord:136px;--i:2"><svg aria-hidden="true"><use href="#house"/></svg><span class="hang__cord" aria-hidden="true"></span><p><b>$149.99</b>a year, which saves&nbsp;37%</p></div>
+    </div>
+    <div class="container price__say">
+      <h2>Three jobs in, you’ll&nbsp;know.</h2>
+      <p>If you stop paying, the estimates you’ve made are still yours to open, edit and send.</p>
+    </div>
+  </section>
+
+  <section class="close" id="get" data-close>
+    <div class="close__house">
+      <svg aria-hidden="true"><use href="#house"/></svg>
+      <div class="close__say">
+        <h2>Leave the tape in the&nbsp;van.</h2>
+        <p>For painters, plumbers, tilers, drywallers, handymen, and any trade you type&nbsp;in.</p>
+        <p class="close__store" data-store-status>Coming to the App&nbsp;Store</p>
+        <a class="btn btn--tape" data-store hidden href="#get">Get it on the App Store</a>
+        <p class="close__needs">For iPhone with iOS&nbsp;18 or later</p>
+      </div>
+    </div>
+    <div class="ticks" aria-hidden="true"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="container">
+    <span>BuildPrice</span>
+    <a href="/privacy">Privacy</a>
+    <a href="/support">Support</a>
+    <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of use</a>
+  </div>
+</footer>
+
+<aside class="dock" data-dock aria-label="Running total" inert>
+  <div class="dock__ticks" aria-hidden="true"><span class="ticks" data-pull></span></div>
+  <div class="container dock__in">
+    <p><span data-dock-label>Sizes only, no prices yet</span><b data-dock-total>$0.00</b></p>
+    <a class="btn" data-store-link href="#get">Get the app</a>
+  </div>
+</aside>
+
+<script src="site.js" defer></script>
+</body>
+</html>

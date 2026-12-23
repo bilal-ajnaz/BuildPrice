@@ -1,0 +1,49 @@
+@font-face { font-family: "Archivo"; font-style: normal; font-weight: 400 800; font-stretch: 62% 125%; font-display: swap; src: url("fonts/archivo-latin.woff2") format("woff2"); }
+
+:root {
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+
+  --text-sm: 0.9375rem; --text-md: 1.0625rem; --text-lg: 1.25rem; --text-xl: 1.625rem; --text-2xl: 2.25rem;
+  --text-section: clamp(2.75rem, 5.2vw, 5.25rem);
+  --text-step: clamp(2.25rem, 3.6vw, 3.5rem);
+  --text-tape: clamp(3.5rem, 8.7vw, 8.25rem);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms; --dur-pull: 900ms;
+
+  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap: 144px; --section-gap-l: 184px;
+  --nav-height: 76px; --dock-height: 92px;
+  --z-base: 1; --z-raised: 10; --z-sticky: 200; --z-sticky-nav: 300; --z-toast: 500;
+
+  /* The app's own colours, from Views/Theme.swift and Assets.xcassets. */
+  --color-tape: oklch(86.3% 0.177 90.4);
+  --color-tape-2: oklch(81% 0.168 88);
+  --color-stud: oklch(55.5% 0.21 28);
+  --color-paper: oklch(93.8% 0.006 250);
+  --color-paper-2: oklch(97.5% 0.005 250);
+  --color-paper-3: oklch(88% 0.008 250);
+  --color-sheet: oklch(99.4% 0.002 250);
+  --color-ink: oklch(18% 0.006 250);
+  --color-ink-2: oklch(32% 0.008 250);
+  --color-ink-lift: oklch(28% 0.008 250);
+  --color-muted: oklch(43% 0.01 250);
+  --color-muted-on-ink: oklch(79% 0.008 250);
+  --color-rule: oklch(79% 0.01 250);
+  --color-draft: oklch(93% 0.004 250);
+  --color-accent: var(--color-tape);
+  --color-accent-ink: var(--color-ink);
+  --color-focus: var(--color-ink);
+  --color-error: oklch(48% 0.19 27);
+
+  --room-ceiling: oklch(96.5% 0.004 250);
+  --room-back: oklch(92.5% 0.006 250);
+  --room-left: oklch(87.5% 0.008 250);
+  --room-right: oklch(84.5% 0.009 250);
+  --room-floor: oklch(76% 0.012 250);
+
+  --font-display: "Archivo", "Arial Narrow", ui-sans-serif, sans-serif;
+  --font-body: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --width-tape: 62%;
+
+  --radius-card: 14px; --radius-control: 12px;
+}
